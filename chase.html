@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preload" as="image" href="lips.jpg">
+<link rel="preload" as="image" href="dance.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Baby ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="preload" as="image" href="eyes.jpg">
+<link rel="preload" as="image" href="kiss.jpg">
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f8f3ea;
+    color:#5f5348;
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    overflow:hidden;
+}
+
+.page{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    opacity:0;
+    pointer-events:none;
+    transition:.7s ease;
+}
+
+.page.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.card{
+    width:min(650px,95%);
+    background:#fffdf9;
+    padding:45px 35px;
+    border-radius:28px;
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:3rem;
+    font-weight:600;
+    margin-bottom:18px;
+    color:#7b6857;
+}
+
+h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.5rem;
+    font-weight:600;
+    margin-bottom:20px;
+    color:#7b6857;
+}
+
+p{
+    font-size:15px;
+    line-height:1.9;
+    color:#6f6357;
+}
+
+input{
+    width:220px;
+    margin-top:30px;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:#f3ece3;
+    text-align:center;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    margin-top:18px;
+    padding:13px 34px;
+    border:none;
+    border-radius:999px;
+    background:#d8b89d;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:hover{
+    background:#caa688;
+    transform:translateY(-2px);
+}
+
+.error{
+    color:#b14c4c;
+    margin-top:12px;
+    font-size:14px;
+    height:20px;
+}
+
+.image{
+    width:200px;
+    height:180px;
+    object-fit:cover;
+    border-radius:22px;
+    margin:25px auto;
+    display:block;
+    box-shadow:0 12px 25px rgba(0,0,0,.08);
+}
+
+@media(max-width:700px){
+
+.card{
+    padding:35px 25px;
+}
+
+h1{
+    font-size:2.4rem;
+}
+
+h2{
+    font-size:2rem;
+}
+
+.image{
+    width:150px;
+    height:150px;
+}
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+
+<section class="page active" id="page1">
+
+<div class="card">
+
+<h1>Before You Enter</h1>
+
+<p>
+This little place was made with love.<br>
+A place where every word comes from my heart.<br><br>
+
+Before you continue, there's only one thing left to do.
+</p>
+
+<input
+type="password"
+id="passcode"
+placeholder="Enter Passcode">
+
+<br>
+
+<button onclick="unlock()">
+Unlock
+</button>
+
+<div class="error" id="error"></div>
+
+</div>
+
+</section>
+
+
+<section class="page" id="page2">
+
+<div class="card">
+
+<h1>Hi Baby :D</h1>
+
+<p id="letter">
+Took you long enough, I missed you. I was starting to think I needed to file a missing person report xD anywaysss I spend so much time making this huhu. Its not the best pero I hope that you will appreciate it bleh
+</p>
+
+<button onclick="nextPage()">
+Continue
+</button>
+
+</div>
+
+</section>
+
+
+<section class="page" id="page3">
+
+<div class="card">
+
+<h1>Our World</h1>
+
+<img src="lips.jpg" class="image" >
+<p>
+Baby,
+
+Life has a strange way of making us forget how much light still exists, especially on days when everything feels a little too heavy. I hope you never lose the part of you that continues to hope, to dream, and to believe that better days will always find their way back.
+
+And thank you—for simply being around. You probably don't realize it, but your presence has made some of my ordinary days a little brighter. So please take care of yourself, okay? The world may not always say it, but it's a little better with you in it. :)
+</p>
+
+<button onclick="finalPage()">
+Next
+</button>
+
+</div>
+
+</section>
+
+
+<section class="page" id="page4">
+
+<div class="card">
+
+<h1>I Am Always Here By Your Side :v </h1>
+
+<img
+    src="dance.jpg"
+    class="image"
+    width="200"
+    height="180"
+    loading="eager"
+    decoding="sync">
+
+<p>
+Baby, I know I can't take away every burden you're carrying, and I know there will be days when life feels heavier than either of us expects. But I hope you never feel like you have to face those days alone.
+</p>
+
+</div>
+
+</section>
+
+
+
+<script>
+
+const pages = [
+    document.getElementById("page1"),
+    document.getElementById("page2"),
+    document.getElementById("page3"),
+    document.getElementById("page4")
+];
+
+function showPage(index){
+
+    pages.forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    setTimeout(()=>{
+        pages[index].classList.add("active");
+    },150);
+
+}
+
+function unlock(){
+
+    const pass = document.getElementById("passcode").value;
+    const error = document.getElementById("error");
+
+    if(pass === "0506"){
+
+        error.textContent = "";
+        showPage(1);
+
+    }else{
+
+        error.textContent = "Wrong passcode. Try again. 🤍";
+
+    }
+
+}
+
+function nextPage(){
+
+    showPage(2);
+
+}
+
+function finalPage(){
+
+    showPage(3);
+
+}
+
+document.getElementById("passcode").addEventListener("keypress",function(e){
+
+    if(e.key==="Enter"){
+        unlock();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
